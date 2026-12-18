@@ -26,7 +26,7 @@ class Neuron(Module):
         return self.w + [self.b]
 
 
-class Layer:
+class Layer(Module):
     def __init__(self, numberofinputs, numberofoutputs):
         self.neurons = [Neuron(numberofinputs) for count in range(numberofoutputs)]
 
@@ -41,10 +41,10 @@ class Layer:
         return f"Layer of [{', '.join(str(n) for n in self.neurons)}]"
 
 
-class MLP:  # Multi-Layer Perceptron
+class MLP(Module):  # Multi-Layer Perceptron
     def __init__(self, numberofinputs, listof_numberof_neurons_foreach_layer):
-        # for example MLP(3, [5,5,1]) means 3 layers which 2 of them contains 5 neurons,
-        # 1 of them contains single neuron. 3 numerical features as inputs.
+        # for example MLP(3, [5,5,1]) means 3 layers which 2 of them contains 5 neurons
+        # and 1 of them contains single neuron. 3 numerical features as inputs.
         sz = [numberofinputs] + listof_numberof_neurons_foreach_layer
         self.layers = [
             Layer(sz[i], sz[i + 1])
