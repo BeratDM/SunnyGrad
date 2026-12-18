@@ -29,8 +29,8 @@ class Value:
         out = Value(self.data * other.data, (self, other), "*")
 
         def _backward():
-            self.grad *= other.data * out.grad
-            other.grad *= self.data * out.grad
+            self.grad += other.data * out.grad
+            other.grad += self.data * out.grad
 
         out._backward = _backward
         return out
@@ -42,7 +42,8 @@ class Value:
 
         def _backward():
             self.grad += (1 - t**2) * out.grad
-            out._backward = _backward
+
+        out._backward = _backward
 
         return out
 
@@ -95,7 +96,7 @@ class Value:
 
         def build_topo(v):
             if v not in visited:
-                visited.add()
+                visited.add(v)
                 for child in v._prev:
                     build_topo(child)
                 topo.append(v)
